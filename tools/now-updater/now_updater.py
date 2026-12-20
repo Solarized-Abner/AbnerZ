@@ -206,7 +206,8 @@ textarea{min-height:90px;resize:vertical}
 .chips button:hover{border-color:var(--accent)}
 .img-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
 .preview{width:200px;aspect-ratio:4/3;border-radius:10px;background:var(--panel);border:1px dashed var(--line);object-fit:cover;display:block}
-.noimg{display:grid;place-items:center;color:var(--muted);font-size:14px}
+.img-row.no-img{grid-template-columns:1fr}
+[hidden]{display:none!important}
 .btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 22px;min-height:44px;cursor:pointer;background:var(--accent);color:#fff}
 .btn:hover{background:#e65a00}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -289,12 +290,9 @@ function showPreview() {
     img.src = "/file?path=" + encodeURIComponent(image) + "&t=" + Date.now();
     img.alt = "Project photo";
     wrap.append(img);
-  } else {
-    const d = document.createElement("div");
-    d.className = "preview noimg";
-    d.textContent = "No photo";
-    wrap.append(d);
   }
+  wrap.hidden = !image;
+  wrap.closest(".img-row").classList.toggle("no-img", !image);
   $("removeImg").hidden = !image;
 }
 

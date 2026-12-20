@@ -304,8 +304,11 @@ a:hover {
   font-size: 0.8em;
 }
 
+.watch-note:empty {
+  display: none;
+}
+
 .watch-note {
-  min-height: 1.4em;
   margin: 10px 0 0;
   font-size: 0.9rem;
   color: var(--muted);
@@ -322,6 +325,16 @@ a:hover {
   object-fit: cover;
   border-radius: 12px;
   display: block;
+}
+
+.now-image[hidden],
+.seasons[hidden],
+.now-side[hidden] {
+  display: none;
+}
+
+.now-card.no-side {
+  grid-template-columns: 1fr;
 }
 
 .now-note {

@@ -174,6 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     nowEls.read.dataset.project = data.current;
 
+    nowEls.image.removeAttribute("src");
     if (typeof p.image === "string" && /^assets\/images\/now\/[\w.-]+$/.test(p.image)) {
       nowEls.image.src = "./" + p.image;
       nowEls.image.alt = p.title || "";
@@ -198,6 +199,12 @@ document.addEventListener("DOMContentLoaded", () => {
       nowEls.stages.append(li);
     });
     nowEls.stages.hidden = stages.length === 0;
+
+    // With no photo and no stages, drop the right column entirely.
+    const side = nowEls.stages.parentElement;
+    const empty = nowEls.image.hidden && nowEls.stages.hidden;
+    side.hidden = empty;
+    side.closest(".now-card").classList.toggle("no-side", empty);
   }
 
   fetch("./assets/data/now.json?t=" + Date.now(), { cache: "no-store" })
