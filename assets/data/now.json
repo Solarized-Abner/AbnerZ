@@ -1,0 +1,74 @@
+{
+  "current": "Project Kestrel",
+  "updated": "2026-12-20",
+  "projects": {
+    "Project Kestrel": {
+      "title": "Project Kestrel",
+      "started": "December 2026",
+      "summary": "A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it, with no off-the-shelf autopilot. I'm documenting every step as a video series.",
+      "stages": [
+        "Flight computer",
+        "Simulation",
+        "Trainer plane",
+        "EDF jet",
+        "AI autopilot"
+      ],
+      "stage": 0,
+      "status": "In progress",
+      "note": "",
+      "image": ""
+    },
+    "Plane": {
+      "title": "RC F-35B with vertical takeoff",
+      "started": "",
+      "summary": "A 1:13 scale F-35B Lightning II with VTOL and a custom flight controller.",
+      "stages": [
+        "3D modelling the frame",
+        "Airfoil analysis",
+        "Custom-built flight controller",
+        "Material selection",
+        "Building the plane",
+        "Test flights",
+        "Maiden flight"
+      ],
+      "stage": 0,
+      "status": "In progress",
+      "note": "",
+      "image": ""
+    },
+    "Drone": {
+      "title": "Custom-built drone",
+      "started": "",
+      "summary": "A custom-framed 6-DOF drone with a custom-made flight controller.",
+      "stages": [
+        "3D modelling the frame",
+        "Aerodynamic analysis",
+        "Custom-built flight controller",
+        "Material selection",
+        "Building the drone",
+        "Test flights",
+        "Maiden flight"
+      ],
+      "stage": 0,
+      "status": "In progress",
+      "note": "",
+      "image": ""
+    },
+    "Keep-Talking": {
+      "title": "Keep Talking and Nobody Explodes, for real",
+      "started": "",
+      "summary": "A physical replica of the game, with custom Arduino firmware, OLED displays and a PCB.",
+      "stages": [
+        "Arduino-to-Python communication",
+        "Custom Arduino firmware",
+        "Custom SPI OLED firmware",
+        "3D modelling",
+        "PCB design"
+      ],
+      "stage": 0,
+      "status": "In progress",
+      "note": "",
+      "image": ""
+    }
+  }
+}

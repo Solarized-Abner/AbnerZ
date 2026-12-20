@@ -129,6 +129,82 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // "Now building" card: filled from assets/data/now.json,
+  // which the Now Updater app on the Mac edits and pushes.
+  const nowEls = {
+    title: document.getElementById("now-title"),
+    meta: document.getElementById("now-meta"),
+    summary: document.getElementById("now-summary"),
+    note: document.getElementById("now-note"),
+    read: document.getElementById("now-read"),
+    image: document.getElementById("now-image"),
+    stages: document.getElementById("now-stages")
+  };
+
+  function formatDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return "";
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function renderNow(data) {
+    const p = data && data.projects && data.projects[data.current];
+    if (!p || !nowEls.title) return;
+
+    nowEls.title.textContent = p.title || data.current;
+
+    const meta = [];
+    if (p.started) meta.push("Started " + p.started);
+    const updated = formatDate(data.updated);
+    if (updated) meta.push("Updated " + updated);
+    nowEls.meta.textContent = meta.join(" · ");
+
+    nowEls.summary.textContent = p.summary || "";
+
+    if (p.note) {
+      nowEls.note.textContent = "";
+      const b = document.createElement("b");
+      b.textContent = "Latest: ";
+      nowEls.note.append(b, p.note);
+      nowEls.note.hidden = false;
+    } else {
+      nowEls.note.hidden = true;
+    }
+
+    nowEls.read.dataset.project = data.current;
+
+    if (typeof p.image === "string" && /^assets\/images\/now\/[\w.-]+$/.test(p.image)) {
+      nowEls.image.src = "./" + p.image;
+      nowEls.image.alt = p.title || "";
+      nowEls.image.hidden = false;
+    } else {
+      nowEls.image.hidden = true;
+    }
+
+    const stages = Array.isArray(p.stages) ? p.stages : [];
+    nowEls.stages.textContent = "";
+    stages.forEach((name, i) => {
+      const li = document.createElement("li");
+      const num = document.createElement("span");
+      num.textContent = i + 1;
+      li.append(num, String(name));
+      if (i === p.stage) {
+        li.className = "active";
+        const em = document.createElement("em");
+        em.textContent = p.status || "In progress";
+        li.append(" ", em);
+      }
+      nowEls.stages.append(li);
+    });
+    nowEls.stages.hidden = stages.length === 0;
+  }
+
+  fetch("./assets/data/now.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(renderNow)
+    .catch(() => {});
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 });

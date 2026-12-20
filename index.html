@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="./assets/css/styles.css?v=7" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=8" />
   </head>
   <body>
     <header class="nav">
@@ -74,22 +74,26 @@
           <h2>Now building</h2>
           <div class="now-card">
             <div class="now-text">
-              <h3>Project Kestrel</h3>
-              <p class="muted">Started December 2026</p>
-              <p>A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it, with no off-the-shelf autopilot. I'm documenting every step as a video series.</p>
+              <h3 id="now-title">Project Kestrel</h3>
+              <p class="muted" id="now-meta">Started December 2026</p>
+              <p id="now-summary">A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it, with no off-the-shelf autopilot. I'm documenting every step as a video series.</p>
+              <p class="now-note" id="now-note" hidden></p>
               <div class="now-actions">
                 <a href="#" id="watch-btn" class="btn"><i class="fas fa-play" aria-hidden="true"></i> Watch progress</a>
-                <button type="button" class="text-link" data-project="Project Kestrel">Read the plan</button>
+                <button type="button" class="text-link" id="now-read" data-project="Project Kestrel">Read the plan</button>
               </div>
               <p id="watch-note" class="watch-note" role="status"></p>
             </div>
-            <ol class="seasons" aria-label="Project seasons">
-              <li class="active"><span>1</span>Flight computer <em>In progress</em></li>
-              <li><span>2</span>Simulation</li>
-              <li><span>3</span>Trainer plane</li>
-              <li><span>4</span>EDF jet</li>
-              <li><span>5</span>AI autopilot</li>
-            </ol>
+            <div class="now-side">
+              <img id="now-image" class="now-image" alt="" hidden />
+              <ol class="seasons" id="now-stages" aria-label="Project stages">
+                <li class="active"><span>1</span>Flight computer <em>In progress</em></li>
+                <li><span>2</span>Simulation</li>
+                <li><span>3</span>Trainer plane</li>
+                <li><span>4</span>EDF jet</li>
+                <li><span>5</span>AI autopilot</li>
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -161,6 +165,6 @@
       </div>
     </div>
 
-    <script src="./assets/js/main.js?v=7"></script>
+    <script src="./assets/js/main.js?v=8"></script>
   </body>
 </html>
