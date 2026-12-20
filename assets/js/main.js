@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <h3>Tools used</h3>
       <p>VS Code, Python, Arduino IDE, GitHub</p>
     `,
-    "Fly-by-Neuron": `
-      <h2 id="modal-title">Fly-by-Neuron</h2>
+    "Project Kestrel": `
+      <h2 id="modal-title">Project Kestrel</h2>
       <p>A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it. No Pixhawk, no off-the-shelf autopilot. Every step becomes a video.</p>
       <ul>
         <li>Season 1: flight computer, sensors and failsafe</li>
