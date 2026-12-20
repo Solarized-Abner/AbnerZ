@@ -1,98 +1,134 @@
 document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("projectModal");
   const modalBody = document.getElementById("modal-body");
-  const closeBtn = document.querySelector(".close-btn");
+  const closeBtn = modal.querySelector(".close-btn");
+  const modalContent = modal.querySelector(".modal-content");
+  let lastFocus = null;
 
   const projects = {
     "Plane": `
-      <h2>RC controlled airplane</h2>
-      <p>This is a project about building a F35b Lighting II with VTOL with my partner Eric</p>
+      <h2 id="modal-title">RC F-35B with vertical takeoff</h2>
+      <p>A 1:13 scale F-35B Lightning II with VTOL, built with my partner Eric.</p>
       <ul>
-        <li>3D Modeling The Frame</li>
-        <li>Airfoil Analysis</li>
-        <li>Custom Build Flight Controller</li>
-        <li>Material Decision</li>
-        <li>Actually Building The Plane</li>
-        <li>Test Flight</li>
-        <li>Maiden Flight</li>
+        <li>3D modelling the frame</li>
+        <li>Airfoil analysis</li>
+        <li>Custom-built flight controller</li>
+        <li>Material selection</li>
+        <li>Building the plane</li>
+        <li>Test flights</li>
+        <li>Maiden flight</li>
       </ul>
-      <br>
-      <h3>Tools used:</h3>
-      <p>VSCode, C, Github, AirfoilTools, XFLR5, Fusion 360</p>
+      <h3>Tools used</h3>
+      <p>VS Code, C, GitHub, Airfoil Tools, XFLR5, Fusion 360</p>
     `,
     "Drone": `
-      <h2>A Custom Build Drone</h2>
-      <p>This is a project about building a custom drone with my partner Eric</p>
+      <h2 id="modal-title">Custom-built drone</h2>
+      <p>A custom-framed 6-DOF drone with a custom flight controller, built with my partner Eric.</p>
       <ul>
-        <li>3D Modeling The Frame</li>
-        <li>Airfoil Analysis</li>
-        <li>Custom Build Flight Controller</li>
-        <li>Material Decision</li>
-        <li>Actually Building The Drone</li>
-        <li>Test Flight</li>
-        <li>Maiden Flight</li>
+        <li>3D modelling the frame</li>
+        <li>Aerodynamic analysis</li>
+        <li>Custom-built flight controller</li>
+        <li>Material selection</li>
+        <li>Building the drone</li>
+        <li>Test flights</li>
+        <li>Maiden flight</li>
       </ul>
-      <br>
-      <h3>Tools used:</h3>
-      <p>VSCode, C, Github, Matlab, Onshape</p>
+      <h3>Tools used</h3>
+      <p>VS Code, C, GitHub, MATLAB, Onshape</p>
     `,
-    "Live-CDF": `
-      <h2>A Working Live CDF</h2>
-      <p>This is a project where me and my partner build a live CDF that can analyze aerodynamics in real time.</p>
+    "Live-CFD": `
+      <h2 id="modal-title">A live CFD tool</h2>
+      <p>A tool my partner and I are building to analyze aerodynamics in real time.</p>
       <ul>
-        <li>Aerodynamic Analysis</li>
-        <li>Fluid-dynamic Analysis</li>
-        <li>Custom Physics Engine</li>
-        <li>Frame By Frame Analysis</li>
-        <li>AI Live Model Helper</li>
-        <li>3D Live View</li>
+        <li>Aerodynamic analysis</li>
+        <li>Fluid dynamics analysis</li>
+        <li>Custom physics engine</li>
+        <li>Frame-by-frame analysis</li>
+        <li>AI live model helper</li>
+        <li>3D live view</li>
       </ul>
-      <h3>Tools used:</h3>
-      <p>VSCode, C, Github</p>
+      <h3>Tools used</h3>
+      <p>VS Code, C, GitHub</p>
     `,
     "Keep-Talking": `
-      <h2>Keep Talking and Nobody Explodes</h2>
-      <p>This is a project where me and my partner Eric, are building a physical replica of the game Keep Talking and Nobody Explodes</p>
+      <h2 id="modal-title">Keep Talking and Nobody Explodes, for real</h2>
+      <p>A physical replica of the game Keep Talking and Nobody Explodes, built with my partner Eric.</p>
       <ul>
-        <li>Arduino to Python</li>
-        <li>Custom Arduino Firmware</li>
-        <li>Custom SPI OLED Firmware</li>
-        <li>3D modeling</li>
-        <li>PCB Design</li>
+        <li>Arduino-to-Python communication</li>
+        <li>Custom Arduino firmware</li>
+        <li>Custom SPI OLED firmware</li>
+        <li>3D modelling</li>
+        <li>PCB design</li>
       </ul>
-      <h3>Tools used:</h3>
-      <p>VSCode, Python, Aruino Code, Arduino IDE, Github</p>
+      <h3>Tools used</h3>
+      <p>VS Code, Python, Arduino IDE, GitHub</p>
+    `,
+    "Fly-by-Neuron": `
+      <h2 id="modal-title">Fly-by-Neuron</h2>
+      <p>A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it. No Pixhawk, no off-the-shelf autopilot. Every step becomes a video.</p>
+      <ul>
+        <li>Season 1: flight computer, sensors and failsafe</li>
+        <li>Season 2: wind tunnel and 6-DOF flight simulator</li>
+        <li>Season 3: trainer plane and flight test data</li>
+        <li>Season 4: the EDF jet</li>
+        <li>Season 5: the AI autopilot, from imitation learning to reinforcement learning</li>
+      </ul>
+      <h3>Tools used</h3>
+      <p>STM32 (Nucleo-G474RE), Jetson Nano, oscilloscope, C/C++, Python, JSBSim</p>
     `
   };
 
-  document.querySelectorAll(".project-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const projectKey = card.dataset.project;
-      const projectContent = projects[projectKey];
+  function openModal(key) {
+    const content = projects[key];
+    modalBody.innerHTML = content || `
+      <h2 id="modal-title">Project unavailable</h2>
+      <p>No details were found for this project.</p>
+    `;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modalContent.focus();
+  }
 
-      console.log("Clicked project:", projectKey);
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus) lastFocus.focus();
+  }
 
-      if (!projectContent) {
-        console.error("No project content found for:", projectKey);
-        modalBody.innerHTML = `
-          <h2>Project unavailable</h2>
-          <p>No project details were found for "${projectKey}".</p>
-        `;
-      } else {
-        modalBody.innerHTML = projectContent;
-      }
-
-      modal.style.display = "flex";
-    });
+  document.querySelectorAll("[data-project]").forEach(el => {
+    el.addEventListener("click", () => openModal(el.dataset.project));
   });
 
-  closeBtn.addEventListener("click", () => {
-    modal.style.display = "none";
+  closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
   });
 
-  window.addEventListener("click", e => {
-    if (e.target === modal) {
-      modal.style.display = "none";
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  // Paste your YouTube channel or playlist link here when the first video is up,
+  // e.g. "https://www.youtube.com/@your-channel". Leave it empty until then.
+  const YOUTUBE_URL = "";
+
+  const watchBtn = document.getElementById("watch-btn");
+  const watchNote = document.getElementById("watch-note");
+  if (watchBtn) {
+    if (YOUTUBE_URL.startsWith("https://")) {
+      watchBtn.href = YOUTUBE_URL;
+      watchBtn.target = "_blank";
+      watchBtn.rel = "noopener";
+    } else {
+      watchBtn.addEventListener("click", e => {
+        e.preventDefault();
+        watchNote.textContent = "Videos coming soon. The first episode is in the works.";
+      });
     }
-  });
+  }
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });

@@ -3,100 +3,164 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abner's Portfolio</title>
-    <link rel="stylesheet" href="./assets/css/styles.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+    <title>Abner Zhang | Mechatronics and Aerospace</title>
+    <meta name="description" content="Abner Zhang: engineering student at Memorial University building model planes, drones and flight controllers. Currently building Fly-by-Neuron, a jet flown by an AI." />
+    <meta property="og:title" content="Abner Zhang | Mechatronics and Aerospace" />
+    <meta property="og:description" content="Model planes, drones, flight controllers, and an AI learning to fly a jet." />
+    <meta property="og:url" content="https://abnerz.com/" />
+    <meta property="og:image" content="https://abnerz.com/assets/images/portrait.jpg" />
+    <meta name="theme-color" content="#1f6fd1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003366'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/css/styles.css?v=7" />
   </head>
   <body>
-    <section id="hero">
-      <div class="container">
-        <h1>Abner Zhang</h1>
-        <p class="tagline">Term 3 Mechatronics</p>
-        <a href="#projects" class="btn-glow">View Projects</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="#hero" class="brand">Abner Zhang</a>
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#now">Now</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section id="about">
-      <div class="container">
-        <h2 class="about-title">About Me</h2>
-        <div class="about-wrapper">
-          <div class="about-image">
-            <img src="./assets/images/new_am.jpeg" alt="Yicheng Zhang" />
-          </div>
-          <div class="about-text">
-            <p>I am currently a 1st year engineering student at Memorial University, I am a huge fan of Aerospace Engineering and I build model planes and drones!</p>
+    <main>
+      <section id="hero">
+        <div class="container">
+          <h1>Abner Zhang</h1>
+          <p class="tagline">Term 3 Mechatronics at Memorial University. I design, build and fly model planes and drones, and write the code that keeps them in the air.</p>
+          <p class="hero-actions">
+            <a href="#projects" class="btn">View projects</a>
+            <a href="#now" class="hero-link">What I'm building now</a>
+          </p>
+        </div>
+        <svg class="flight" viewBox="0 0 1200 120" aria-hidden="true" focusable="false">
+          <path d="M0 110 C 300 110, 520 100, 760 70 S 1080 20, 1200 12" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+          <g transform="translate(1005 35.8) rotate(-8.6) scale(1.2)">
+            <path d="M22 0 L6 -3 L-4 -14 L-9 -14 L-4 -3 L-14 -3 L-18 -9 L-21 -9 L-19 0 L-21 9 L-18 9 L-14 3 L-4 3 L-9 14 L-4 14 L6 3 Z" fill="#fff" stroke="#ff6600" stroke-width="1.5" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2>About</h2>
+          <div class="about-wrapper">
+            <div class="about-image">
+              <img src="./assets/images/portrait.jpg" alt="Portrait of Abner Zhang" width="612" height="800" loading="lazy" />
+            </div>
+            <div class="about-text">
+              <p>I'm a first-year engineering student at Memorial University of Newfoundland, heading into Mechatronics. Aerospace is what I'm most excited about: I build model planes and drones, from the airframe and airfoil choices to the flight controller inside.</p>
+              <p>I like projects that go all the way from a CAD model to a first flight, and I document what goes wrong along the way as much as what works.</p>
+              <dl class="facts">
+                <div><dt>Studying</dt><dd>Memorial University, Term 3 Mechatronics</dd></div>
+                <div><dt>Building</dt><dd>Model planes, drones and flight controllers</dd></div>
+                <div><dt>Certified</dt><dd>Transport Canada drone pilot, Level 1 Complex Operations</dd></div>
+              </dl>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-card">Programming (Python / C)</div>
-          <div class="skill-card">CDF and Aerodynamics</div>
-          <div class="skill-card">Fusion 360 / Onshape</div>
-          <div class="skill-card">Arduino</div>
-          <div class="skill-card">Robotics</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="project-grid">
-          <div class="project-card" data-project="Plane">
-            <h3>RC controlled airplane</h3>  
-            <p>A 1:13 small-scale F35b Lighting II with vertical takeoff</p>
-          </div>
-          <div class="project-card" data-project="Drone">
-            <h3>A custom build drone</h3>
-            <p>Buidling a custom framed 6 D.o.F Drone with a custom made flight controller</p>
-          </div>
-          <div class="project-card" data-project="Keep-Talking">
-            <h3>Physical Replica of the game Keep Talking and Nobody Explodes</h3>
-            <p>Making and Coding a physical replication of the game Keep Talking and Nobody Explodes</p>
+      <section id="now">
+        <div class="container">
+          <h2>Now building</h2>
+          <div class="now-card">
+            <div class="now-text">
+              <h3>Fly-by-Neuron</h3>
+              <p class="muted">Started December 2026</p>
+              <p>A flight computer built from scratch on an STM32, a foam EDF jet, and a neural network trained to fly it, with no off-the-shelf autopilot. I'm documenting every step as a video series.</p>
+              <div class="now-actions">
+                <a href="#" id="watch-btn" class="btn"><i class="fas fa-play" aria-hidden="true"></i> Watch progress</a>
+                <button type="button" class="text-link" data-project="Fly-by-Neuron">Read the plan</button>
+              </div>
+              <p id="watch-note" class="watch-note" role="status"></p>
+            </div>
+            <ol class="seasons" aria-label="Project seasons">
+              <li class="active"><span>1</span>Flight computer <em>In progress</em></li>
+              <li><span>2</span>Simulation</li>
+              <li><span>3</span>Trainer plane</li>
+              <li><span>4</span>EDF jet</li>
+              <li><span>5</span>AI autopilot</li>
+            </ol>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2>Donations</h2>
-        <p>
-          <a href="https://buymeacoffee.com/yichengz">
-            <i></i> Click Me To Donate
-          </a>
-        </p>
-        <h2>Contact</h2>
-        <p>
-          <a href="mailto:yichengz@mun.ca">
-            <i class="fas fa-envelope"></i> yichengz@mun.ca
-          </a>
-        </p>
-        <p>
-          <a href="https://www.linkedin.com/feed/?trk=guest_homepage-basic_nav-header-signin" target="_blank">
-            <i class="fab fa-linkedin"></i> LinkedIn
-          </a>
-          |
-          <a href="https://github.com/Solarized-Abner" target="_blank">
-            <i class="fab fa-github"></i> GitHub
-          </a>
-        </p>
-      </div>
-    </section>
+      <section id="projects">
+        <div class="container">
+          <h2>Projects</h2>
+          <div class="project-grid">
+            <button type="button" class="project-card" data-project="Plane">
+              <h3>RC F-35B with vertical takeoff</h3>
+              <p>A 1:13 scale F-35B Lightning II with VTOL and a custom flight controller.</p>
+              <span class="tools">Fusion 360 · XFLR5 · C</span>
+            </button>
+            <button type="button" class="project-card" data-project="Drone">
+              <h3>Custom-built drone</h3>
+              <p>A custom-framed 6-DOF drone with a custom-made flight controller.</p>
+              <span class="tools">Onshape · MATLAB · C</span>
+            </button>
+            <button type="button" class="project-card" data-project="Keep-Talking">
+              <h3>Keep Talking and Nobody Explodes, for real</h3>
+              <p>A physical replica of the game, with custom Arduino firmware, OLED displays and a PCB.</p>
+              <span class="tools">Arduino · Python · PCB design</span>
+            </button>
+            <button type="button" class="project-card" data-project="Fly-by-Neuron">
+              <h3>Fly-by-Neuron</h3>
+              <p>A from-scratch flight computer and an AI that learns to fly a foam EDF jet.</p>
+              <span class="tools">STM32 · Neural networks · Jetson</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
-    <div id="projectModal" class="modal">
-      <div class="modal-content">
-        <span class="close-btn">&times;</span>
+      <section id="skills">
+        <div class="container">
+          <h2>Skills</h2>
+          <ul class="skills-list">
+            <li>Programming (Python / C)</li>
+            <li>CFD and aerodynamics</li>
+            <li>Fusion 360 / Onshape</li>
+            <li>Arduino and microcontrollers</li>
+            <li>Robotics</li>
+            <li>RC piloting</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <h2>Contact</h2>
+          <p class="muted">Questions about a project, or want to build something together? Get in touch.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:yichengz@mun.ca"><i class="fas fa-envelope" aria-hidden="true"></i> yichengz@mun.ca</a></li>
+            <li><a href="https://www.linkedin.com/feed/?trk=guest_homepage-basic_nav-header-signin" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+            <li><a href="https://github.com/Solarized-Abner" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+          </ul>
+          <p class="donate muted">If you'd like to support the builds, you can <a href="https://buymeacoffee.com/yichengz" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Abner Zhang · <a href="https://github.com/Solarized-Abner/AbnerZ" target="_blank" rel="noopener">Site source</a></p>
+    </footer>
+
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-content" tabindex="-1">
+        <button type="button" class="close-btn" aria-label="Close">&times;</button>
         <div id="modal-body"></div>
       </div>
     </div>
 
-    <script src="./assets/js/main.js?v=2"></script>
+    <script src="./assets/js/main.js?v=7"></script>
   </body>
 </html>
