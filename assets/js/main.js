@@ -137,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
     summary: document.getElementById("now-summary"),
     note: document.getElementById("now-note"),
     read: document.getElementById("now-read"),
-    image: document.getElementById("now-image"),
     stages: document.getElementById("now-stages")
   };
 
@@ -174,13 +173,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     nowEls.read.dataset.project = data.current;
 
-    nowEls.image.removeAttribute("src");
-    if (typeof p.image === "string" && /^assets\/images\/now\/[\w.-]+$/.test(p.image)) {
-      nowEls.image.src = "./" + p.image;
-      nowEls.image.alt = p.title || "";
-      nowEls.image.hidden = false;
-    } else {
-      nowEls.image.hidden = true;
+    // Only put a photo element on the page when there is a photo.
+    const side = nowEls.stages.parentElement;
+    const oldImg = side.querySelector(".now-image");
+    if (oldImg) oldImg.remove();
+    const hasImage = typeof p.image === "string" && /^assets\/images\/now\/[\w.-]+$/.test(p.image);
+    if (hasImage) {
+      const img = document.createElement("img");
+      img.className = "now-image";
+      img.src = "./" + p.image;
+      img.alt = p.title || "";
+      img.addEventListener("error", () => img.remove());
+      side.prepend(img);
     }
 
     const stages = Array.isArray(p.stages) ? p.stages : [];
@@ -201,8 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
     nowEls.stages.hidden = stages.length === 0;
 
     // With no photo and no stages, drop the right column entirely.
-    const side = nowEls.stages.parentElement;
-    const empty = nowEls.image.hidden && nowEls.stages.hidden;
+    const empty = !hasImage && nowEls.stages.hidden;
     side.hidden = empty;
     side.closest(".now-card").classList.toggle("no-side", empty);
   }
